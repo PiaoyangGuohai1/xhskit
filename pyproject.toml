@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "xhskit"
+version = "0.1.0"
+description = "Xiaohongshu (REDnote) share-link Markdown archiver + native macOS Apple Vision slide OCR CLI (Python 3.12 stdlib only)."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.12"
+keywords = [
+    "xiaohongshu",
+    "rednote",
+    "markdown",
+    "ocr",
+    "apple-vision",
+    "obsidian",
+    "wxkit",
+    "orca",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Text Processing :: Markup :: Markdown",
+    "Topic :: Multimedia :: Graphics :: Capture :: Scanners",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/PiaoyangGuohai1/xhskit"
+Repository = "https://github.com/PiaoyangGuohai1/xhskit"
+Issues = "https://github.com/PiaoyangGuohai1/xhskit/issues"
+
+[project.scripts]
+xhskit = "xhskit.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["xhskit"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"macos" = "xhskit/_macos"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"

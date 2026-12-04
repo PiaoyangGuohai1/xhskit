@@ -1,0 +1,26 @@
+# Example ~/.config/xhskit/config.toml (permissions: 0600)
+# Create via `xhskit init` or set XHSKIT_CONFIG=/path/to/config.toml.
+# Precedence: CLI flags > XHSKIT_* environment variables > config.toml > built-in defaults.
+
+# Root directory storing `<archive_dir>/content/<collection_name>/<YYYY-MM-DD>-<title>.md`
+# and original slide images under `<archive_dir>/content/<collection_name>/_assets/<note_id>/`.
+#
+# Tip: To search WeChat Official Accounts AND Xiaohongshu notes in one SQLite FTS5 index,
+# set `archive_dir` to the exact same path as `~/.config/wxkit/config.toml` (for example
+# `~/.local/share/wxkit` or `~/Documents/ObsidianVault/Archive`) and set
+# `refresh_wxkit_index = true` (`xhskit init` configures this automatically when `wxkit` is detected).
+archive_dir = "~/.local/share/xhskit"
+
+# Subfolder name under `<archive_dir>/content/` (`XHSKIT_COLLECTION_NAME`).
+collection_name = "小红书收藏"
+
+# Run `wxkit index --json` automatically after `xhskit fetch ... --save` (`XHSKIT_REFRESH_WXKIT_INDEX`).
+# Requires `wxkit` on PATH and matching `archive_dir` between `xhskit` and `wxkit`.
+refresh_wxkit_index = false
+
+# Path to compiled macOS Apple Vision OCR binary built via `xhskit setup-ocr` (`XHSKIT_OCR_BIN`).
+ocr_bin = "~/.local/share/xhskit/bin/xhs-vision-ocr"
+
+# Network timeout (seconds) and concurrent slide image download workers (`XHSKIT_TIMEOUT`, `XHSKIT_MAX_WORKERS`).
+timeout_seconds = 20.0
+max_workers = 6
